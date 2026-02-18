@@ -31,6 +31,9 @@ public void enter_email(String Email) {
 public void enter_password(String pass) {
 	password.sendKeys(pass);
 }
+public boolean isLoginButtonDisplayed() {
+	return loginbtn.isDisplayed();
+}
 public void click2() {
 	loginbtn.click();
 }

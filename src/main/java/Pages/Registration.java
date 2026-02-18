@@ -16,6 +16,7 @@ public class Registration {
     @FindBy(xpath = "//input[@id='Password'] ") WebElement password;
     @FindBy(xpath = " //input[@id='ConfirmPassword']") WebElement confirm;
     @FindBy(xpath = "//input[@id='register-button'] ") WebElement reg;
+    @FindBy(xpath = "//div[@class='result']") WebElement successmessage;
 	@FindBy(xpath = " //input[@value='Continue']") WebElement Continue;
     
     
@@ -48,6 +49,9 @@ public class Registration {
 	}
 	public void click3() {
 		reg.click();
+	}
+	public String getsuccessmessage() {
+	     return successmessage.getText();	
 	}
 	public void click4() {
 		Continue.click();

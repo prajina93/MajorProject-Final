@@ -2,6 +2,7 @@ package Pages;
 
 import java.time.Duration;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -15,7 +16,7 @@ public WebDriver driver;
 @FindBy(xpath = "//input[@id='small-searchterms'] ") WebElement searchstore;
 @FindBy(xpath = "//input[@value='Search'] ") WebElement search;
 @FindBy(xpath = " //input[@value='Add to cart']") WebElement addtocart;
-
+@FindBy(xpath = "//p[@class='content']") WebElement successMsg;
 
 public  search_andCart(WebDriver driver) {
 	this.driver=driver;
@@ -31,5 +32,9 @@ public void click1() {
 public void click2() {
 	addtocart.click();
 }
-
+public String getSuccessMessageText() {
+	WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
+	WebElement successMsg=wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//p[@class='content']")));
+return successMsg.getText();
+}
 }

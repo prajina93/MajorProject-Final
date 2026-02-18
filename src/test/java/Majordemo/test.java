@@ -10,6 +10,7 @@ import org.testng.annotations.Test;
 import Base.base;
 import Pages.Apparel_andShoes;
 import Pages.Login;
+import Pages.Logout;
 import Pages.Prouct_detailingpage;
 import Pages.Registration;
 import Pages.search_andCart;
@@ -26,10 +27,13 @@ public class test extends base {
 		r.click2();
 		r.enter_firstname("Prajina");
 		r.enter_lastname("T N");
-		r.enter_email("prajinathekkada@gmail.com");
+		r.enter_email("prajinathekkadavan01@gmail.com");
 		r.enter_password("1234567");
 		r.enter_confirmpassword("1234567");
 		r.click3();
+		String actualmessage=r.getsuccessmessage();
+		String expectedmessage="Your registration completed";
+		Assert.assertEquals(actualmessage, expectedmessage);
 		r.click4();
 	}
 	
@@ -41,8 +45,9 @@ public void test2() {
 	Login l=new Login(driver);
 	l.click();
 	l.click1();
-	l.enter_email("prajinathekkada@gmail.com");
+	l.enter_email("prajinathekkadavan01@gmail.com");
 	l.enter_password("1234567");
+	Assert.assertTrue(l.isLoginButtonDisplayed(),"Login button is displayed on the page");
 	l.click2();
 }
 @Test(priority=2)
@@ -54,7 +59,10 @@ public void test3() {
 	sc.enter_product("fiction");
 	sc.click1();
 	sc.click2();
-	//Assert.assertTrue(sc.msg(),"message not visible after adding to cart");
+	String actualmessage=sc.getSuccessMessageText();
+	//String expectedmessage="The product has been added to your shopping cart";
+	Assert.assertEquals(actualmessage, "The product has been added to your shopping cart");
+
 	
 }
 @Test(priority=3)
@@ -68,6 +76,7 @@ public void test4() {
 	as.click3();
 	as.click4();
 	as.click5();
+	Assert.assertTrue(as.isCompareButtonDisplayed(),"Compare button is displayed on the page");
 	as.click6();
 }
 @Test(priority=4)
@@ -80,11 +89,21 @@ public void test5() {
 	pdp.click2();
 	pdp.click3();
 	pdp.click4();
-	pdp.getAvailability();
+	//pdp.getAvailability();
+	boolean availability=pdp.isInstockVisible();
+	Assert.assertTrue(availability, "The product is in stock");
 	pdp.enter_quatity("2");
 	pdp.click5();
 	pdp.click6();
 	
+}
+@Test(priority=5)
+public void test6() {
+	WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(20));
+	Test=extent.createTest("Logout page");	
+	Logout lg=new Logout(driver);
+	Assert.assertTrue(lg.isLogoutButtonDisplayed(),"Logout button is displayed on the page");
+	lg.click();
 }
 //fterTest
 //blic void end() {

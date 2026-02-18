@@ -5,12 +5,11 @@
     <classes>
       <class name="Majordemo.test">
         <methods>
-          <include name="test1"/>
-          <include name="url"/>
           <include name="endReport"/>
+          <include name="url"/>
           <include name="setup"/>
           <include name="browserclose"/>
-          <include name="test2"/>
+          <include name="test3"/>
         </methods>
       </class> <!-- Majordemo.test -->
     </classes>

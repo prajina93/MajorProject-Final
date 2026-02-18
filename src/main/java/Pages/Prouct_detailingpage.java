@@ -43,8 +43,8 @@ public void click3() {
 public void click4() {
 fulldiscripn.click();
 }
-public String getAvailability() {
-    return instock.getText();
+public boolean isInstockVisible() {
+    return instock.isDisplayed();
 }
 public void enter_quatity(String qnty) {
 	quantity.sendKeys(qnty);

@@ -35,6 +35,9 @@ public void click4() {
 public void click5() {
 	bluejean.click();
 }
+public boolean isCompareButtonDisplayed() {
+	return comparelist.isDisplayed();
+}
 public void click6() {
 	comparelist.click();
 }
